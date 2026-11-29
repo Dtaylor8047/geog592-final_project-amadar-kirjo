@@ -68,10 +68,28 @@ def validate(gdf, numeric_fill=0, text_fill="Unknown"):
     return gdf
     
 
+def export_data(data):
+    """Export the normalized dataset."""
 
+    while True:
+        output = input("Enter output file name (.shp or .csv): ").strip()
 
+        if output.lower().endswith((".shp", ".csv")):
+            break
 
+        print("Invalid file type. Please enter .shp or .csv.")
 
+    try:
+        if output.lower().endswith(".shp"):
+            data.to_file(output, driver="ESRI Shapefile")
+
+        elif output.lower().endswith(".csv"):
+            data.to_csv(output, index=False)
+
+        print(f"Data successfully exported to {output}!")
+
+    except Exception as error:
+        print(f"Unable to export data: {error}")
 
 
 
