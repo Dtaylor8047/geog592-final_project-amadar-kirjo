@@ -63,6 +63,15 @@ def validate_info(path):
 
 def csv_to_geodataframe(data):
     """Convert CSV coordinates into a GeoDataFrame."""
+
+    # Rename coordinate columns if necessary
+    data = data.rename(columns={
+        "LON": "Longitude",
+        "LAT": "Latitude",
+        "lon": "Longitude",
+        "lat": "Latitude"
+    })
+
     data = gpd.GeoDataFrame(
         data,
         geometry=gpd.points_from_xy(
@@ -131,6 +140,29 @@ def process_data(data, norm, reproject=None):
         data = handle_nulls(data)
     return data
 
+def export_data(data):
+    """Export the normalized dataset."""
+
+    while True:
+        output = input("Enter output file name (.shp or .csv): ").strip()
+
+        if output.lower().endswith((".shp", ".csv")):
+            break
+
+        print("Invalid file type. Please enter .shp or .csv.")
+
+    try:
+        if output.lower().endswith(".shp"):
+            data.to_file(output, driver="ESRI Shapefile")
+
+        elif output.lower().endswith(".csv"):
+            data.to_csv(output, index=False)
+
+        print(f"Data successfully exported to {output}!")
+
+    except Exception as error:
+        print(f"Unable to export data: {error}")
+
 def check_continue():
     """Ask whether the user wants to continue normalizing."""
 
@@ -157,6 +189,7 @@ def main():
         else:
             data = process_data(data, norm, reproject)
             print("Normalization operation completed!")
+            export_data(data)
         if not check_continue():
             break
     print("Normalization process complete!")
