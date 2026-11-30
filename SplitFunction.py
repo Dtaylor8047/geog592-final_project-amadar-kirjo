@@ -6,36 +6,49 @@ from pathlib import Path
 
 
 def get_info():
-    """Collect the user's file and normalization preferences."""
-    methods = ("clip", "crs", "null")
-    # File input
+    """Collect the user's file path."""
+
     while True:
         path = input("Enter the path name: ").strip()
+
         if path.lower().endswith((".shp", ".csv")):
-            break
+            return path
+
         print("Incorrect file type. Please enter a .shp or .csv file.")
-    # Normalization
+
+def get_method():
+    """Collect the user's normalization preferences."""
+
+    methods = ("clip", "crs", "null")
+
     while True:
         norm = input(
-            "Enter normalization method: "
+            "Enter normalization method (clip/crs/null): "
         ).strip().lower()
+
         if norm in methods:
             break
+
         print(f"Unsupported method. Choose from {methods}")
-    # CRS
+
     reproject = None
+
     if norm == "crs":
         while True:
             reproject = input("Enter preferred CRS (EPSG): ").strip()
+
             try:
                 reproject = int(reproject)
+
                 if reproject > 0:
                     break
+
             except ValueError:
                 pass
-            print("Please enter a valid CRS!")
-    return path, norm, reproject
 
+            print("Please enter a valid CRS!")
+
+    return norm, reproject
 
 def validate_info(path):
     """Validate and load the user's GIS dataset."""
@@ -181,19 +194,40 @@ def main():
     )
 
     args = smoother.parse_args()
+
+    # Load and validate the dataset once
     while True:
-        path, norm, reproject = get_info()
+        path = get_info()
         data = validate_info(path)
-        if data is None:
-            print("Normalization could not be completed.")
-        else:
-            data = process_data(data, norm, reproject)
-            print("Normalization operation completed!")
-            export_data(data)
+
+        if data is not None:
+            break
+
+        print("Please enter a valid dataset.")
+
+    # Perform multiple normalization operations
+    while True:
+        norm, reproject = get_method()
+
+        try:
+            processed_data = process_data(data, norm, reproject)
+
+            if processed_data is not None:
+                data = processed_data
+                print("Normalization operation completed!")
+            else:
+                print("Normalization operation failed.")
+
+        except Exception as error:
+            print(f"Normalization failed: {error}")
+
         if not check_continue():
             break
-    print("Normalization process complete!")
 
+    # Export only after all operations are completed
+    export_data(data)
+
+    print("Normalization process complete!")
 
 if __name__ == "__main__":
     main()
