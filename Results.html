@@ -1,0 +1,265 @@
+<head>
+    <meta charset="UTF-8">
+    <title>Results and Evaluation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.5;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: lightgray;
+        }
+
+        img {
+            width: 600px;
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Results and Evaluation</h1>
+    <h2>Repetitive Problems in Urban Development</h2>
+
+    <h2>1. Results</h2>
+
+    <p>
+        Our program was designed to simplify repetitive GIS tasks that
+        are commonly performed when preparing spatial data. The program
+        allows users to validate files, convert CSV files into
+        GeoDataFrames, clip datasets, change coordinate reference
+        systems, and handle missing values.
+    </p>
+
+    <p>
+        To evaluate the program, we used the 2024-2025 Public School
+        Locations dataset, a Durham County boundary shapefile, and a
+        smaller school dataset containing intentionally missing values.
+    </p>
+
+    <h3>Clipping</h3>
+
+    <p>
+        The original public school dataset contained 102,178 records
+        across the United States. After clipping the dataset to Durham
+        County, 74 records remained. This demonstrates how the program
+        can extract data relevant to a specific study area without
+        manually performing the operation in a desktop GIS.
+    </p>
+
+    <h4>Before Clipping</h4>
+
+    <img src="before.png" alt="Original public school locations">
+
+    <h4>After Clipping</h4>
+
+    <img src="after.png" alt="Public schools within Durham County">
+
+    <h3>Reprojection</h3>
+
+    <p>
+        The clipped dataset was reprojected from EPSG:4326
+        to EPSG:2264. The number of records remained the same,
+        while the geometry coordinates changed from decimal
+        degrees to US survey feet.
+    </p>
+
+    <table>
+        <tr>
+            <th>Measurement</th>
+            <th>Before</th>
+            <th>After</th>
+        </tr>
+        <tr>
+            <td>CRS</td>
+            <td>EPSG:4326</td>
+            <td>EPSG:2264</td>
+        </tr>
+        <tr>
+            <td>Units</td>
+            <td>Degrees</td>
+            <td>US Survey Feet</td>
+        </tr>
+        <tr>
+            <td>Records</td>
+            <td>74</td>
+            <td>74</td>
+        </tr>
+    </table>
+
+    <h3>Null Value Handling</h3>
+
+    <p>
+        A smaller test dataset containing 10 school records and
+        four missing values was used to test the null function.
+        Both the drop and zero methods removed all missing values,
+        but the drop method also removed four records.
+    </p>
+
+    <table>
+        <tr>
+            <th>Method</th>
+            <th>Number of Records</th>
+            <th>Missing Values</th>
+        </tr>
+        <tr>
+            <td>Original Dataset</td>
+            <td>10</td>
+            <td>4</td>
+        </tr>
+        <tr>
+            <td>Drop</td>
+            <td>6</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td>Replace with Zero</td>
+            <td>10</td>
+            <td>0</td>
+        </tr>
+    </table>
+
+    <h3>Generated Outputs</h3>
+
+    <p>
+        The program allows the user to export the processed
+        dataset as either a shapefile or CSV file. Multiple
+        operations can be performed before exporting, which
+        reduces the need to create intermediate files.
+    </p>
+
+    <h2>2. Evaluation and Accuracy</h2>
+
+    <p>
+        The correctness of the processing operations was evaluated
+        by comparing the original datasets with their processed
+        outputs.
+    </p>
+
+    <table>
+        <tr>
+            <th>Function</th>
+            <th>Evaluation Method</th>
+        </tr>
+        <tr>
+            <td>File Validation</td>
+            <td>Check whether valid files load and invalid files
+                return an error.</td>
+        </tr>
+        <tr>
+            <td>CSV Conversion</td>
+            <td>Check that point geometries are created from
+                latitude and longitude.</td>
+        </tr>
+        <tr>
+            <td>Clipping</td>
+            <td>Compare record counts and check that the remaining
+                points intersect the Durham County boundary.</td>
+        </tr>
+        <tr>
+            <td>Reprojection</td>
+            <td>Compare CRS values, geometry coordinates, and
+                record counts.</td>
+        </tr>
+        <tr>
+            <td>Null Handling</td>
+            <td>Compare the number of missing values before
+                and after processing.</td>
+        </tr>
+        <tr>
+            <td>Export</td>
+            <td>Reopen generated files to check that they
+                are readable.</td>
+        </tr>
+    </table>
+
+    <p>
+        The results suggest that the program can successfully
+        perform common GIS preprocessing operations. Combining
+        these operations into one program reduces the number
+        of manual steps required to prepare spatial data.
+        However, processing time was not measured against
+        desktop GIS software.
+    </p>
+
+    <h2>3. Limitations</h2>
+
+    <ul>
+        <li>
+            The program currently only supports CSV and shapefile
+            inputs and outputs.
+        </li>
+
+        <li>
+            CSV files must contain recognizable latitude and
+            longitude columns.
+        </li>
+
+        <li>
+            CSV coordinates are assumed to use EPSG:4326.
+        </li>
+
+        <li>
+            Replacing missing values with zero can introduce
+            inaccuracies because missing values do not always
+            represent zero.
+        </li>
+
+        <li>
+            Dropping missing values can remove otherwise
+            useful records.
+        </li>
+
+        <li>
+            CSV exports do not preserve CRS metadata, and the
+            original latitude and longitude columns are not
+            updated during reprojection.
+        </li>
+
+        <li>
+            Clipping accuracy depends on the accuracy and age
+            of the boundary dataset.
+        </li>
+
+        <li>
+            The reprojection function recongizes all integers as a valid EPSG code,
+             which can lead to errors
+        </li>
+    </ul>
+
+    <h2>4. Conclusion</h2>
+
+    <p>
+        The results suggest that Python can be used to simplify
+        repetitive GIS tasks commonly encountered in urban
+        development. The program combines multiple preprocessing
+        operations into a single workflow, allowing users to
+        prepare and export spatial data without repeatedly
+        navigating desktop GIS tools.
+    </p>
+
+    <p>
+        Although the program has some limitations regarding
+        file compatibility and data validation, it provides
+        a foundation that could be expanded to support more
+        advanced GIS operations in the future.
+    </p>
+
+</body>
+
+</html>
