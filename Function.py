@@ -34,6 +34,7 @@ def csv_to_df(csv_path, lat_col=None, lon_col=None, geometry_col=None, crs="EPSG
     raise ValueError("Latitude and longitude columns must be provided.")
 
 
+<<<<<<< Updated upstream
 ## Test 
 
 test_gdf = csv_to_df(
@@ -128,3 +129,6 @@ def main():
 if __name__ == "__main__":
     main()
 >>>>>>> darrin
+=======
+def validate(df, )
+>>>>>>> Stashed changes
