@@ -1,7 +1,5 @@
 Project Title - the Smooth Script (A response to repetitive GIS issues)
 
-Shapefile - https://github.com/kirjo828/geog592-kirjo/tree/main/schedule/week15/Durham_County_Shapefile  
-
 Problem - The issue is that a majority of GIS students and employees have, one too many times, spent hours cleaning data just to complete a project that should've taken half the time. Reprojecting, Validating, Clipping, and Exporting the new file takes a lot of time, and sometimes due to human error this process can be a major pain. Our goal is to make this a problem no longer
 
 Script Advantages - Making this script allows this process to be automated and take essentially no time at all. This code reduces sloppy human error, makes the process super simple, and allows anyone, anywhere with access to this script to clean data with no other applications.
